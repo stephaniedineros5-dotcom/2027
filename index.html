@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Wife, Estelle — One Last Letter Before 2027</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Newsreader (Editorial Serif) & Inter (Crisp Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Newsreader"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        paper: '#FAF7F4',
+                        sheet: '#FFFFFF',
+                        ink: '#2E2332',
+                        taupe: '#7A6C7E',
+                        lilac: '#9B7EBD',
+                        lilacSoft: '#F3EEF8',
+                        hairline: '#E6DFE8',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Warm alabaster background with a soft, sunlit editorial calm */
+        html, body {
+            background-color: #FAF7F4;
+            color: #2E2332;
+            font-family: 'Inter', system-ui, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Subtle vignette when letter is sealed */
+        #seal-vignette {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0;
+            background: radial-gradient(circle at center, transparent 48%, rgba(155, 126, 189, 0.22) 100%);
+            transition: opacity 1.1s ease;
+        }
+        #seal-vignette.sealed {
+            opacity: 1;
+        }
+
+        /* Paper sheet frame */
+        .book-sheet {
+            background-color: #FFFFFF;
+            border: 1px solid #E6DFE8;
+            box-shadow:
+                0 20px 60px -20px rgba(46, 35, 50, 0.08),
+                0 4px 16px -6px rgba(46, 35, 50, 0.04);
+        }
+
+        /* Smooth page turn transitions */
+        .page-panel {
+            display: none;
+            opacity: 0;
+            transform: translateX(18px);
+        }
+        .page-panel.active {
+            display: flex;
+            animation: pageFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .page-panel.active.reverse {
+            animation: pageFadeInReverse 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateX(18px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pageFadeInReverse {
+            from { opacity: 0; transform: translateX(-18px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Sealed heart + tulip bloom animation */
+        .bloom-in {
+            animation: bloomReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes bloomReveal {
+            0%   { opacity: 0; transform: scale(0.82) translateY(8px); }
+            60%  { opacity: 1; transform: scale(1.06) translateY(-2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Subtle editorial prose readability */
+        .editorial-body p {
+            font-size: 0.94rem;
+            line-height: 1.9;
+            color: #3A2E3F;
+            margin-bottom: 1.15rem;
+        }
+        @media (min-width: 640px) {
+            .editorial-body p {
+                font-size: 1rem;
+                line-height: 1.95;
+            }
+        }
+        .editorial-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Minimal custom scrollbar for tall text pages on short screens */
+        .page-scroll::-webkit-scrollbar { width: 4px; }
+        .page-scroll::-webkit-scrollbar-track { background: transparent; }
+        .page-scroll::-webkit-scrollbar-thumb { background: #E6DFE8; border-radius: 9999px; }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between min-h-screen px-4 sm:px-6 py-6 sm:py-10 selection:bg-lilacSoft selection:text-ink">
+
+    <!-- Soft Seal Vignette Overlay -->
+    <div id="seal-vignette" aria-hidden="true"></div>
+
+    <!-- Top Delicate Hairline Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 h-[2.5px] bg-hairline/70 z-50" aria-hidden="true">
+        <div id="progress-bar" class="h-full bg-lilac transition-all duration-500 ease-out" style="width: 16.66%;"></div>
+    </div>
+
+    <!-- Minimal Top Header Metadata -->
+    <header class="w-full max-w-3xl flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-taupe mb-5 sm:mb-7 px-1">
+        <span class="font-medium">Quiet Morning Pages</span>
+        <span id="page-indicator" class="tabular-nums text-lilac font-medium">Cover</span>
+    </header>
+
+    <!-- Main Centered Editorial Book Sheet -->
+    <main class="w-full max-w-3xl flex-1 flex flex-col justify-center">
+        <div id="book-container" class="book-sheet rounded-2xl sm:rounded-3xl min-h-[540px] sm:min-h-[600px] flex flex-col justify-between overflow-hidden relative">
+
+            <!-- Inner Page Viewport -->
+            <div class="p-7 sm:p-12 md:p-14 flex-1 flex flex-col justify-center">
+
+                <!-- ==========================================================
+                     PAGE 0: COVER PAGE
+                     ========================================================== -->
+                <section class="page-panel active flex-col items-center justify-center text-center py-6 sm:py-10" data-page="0" data-label="Cover">
+                    <!-- Minimal Single Tulip Stem Line-Art SVG -->
+                    <svg class="w-16 h-24 sm:w-20 sm:h-28 mb-8 text-lilac" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Stem -->
+                        <path d="M40 112 C40 90, 39 72, 40 52" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                        <!-- Delicate single leaf -->
+                        <path d="M40 96 C26 90, 20 76, 22 64 C31 70, 37 81, 40 96Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                        <!-- Tulip petals -->
+                        <path d="M40 52 C28 48, 24 34, 28 20 C34 25, 37 31, 40 37 C43 31, 46 25, 52 20 C56 34, 52 48, 40 52Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                        <path d="M40 52 C34 40, 35 28, 40 16 C45 28, 46 40, 40 52Z" stroke="#2E2332" stroke-opacity="0.35" stroke-width="1.1" stroke-linejoin="round"/>
+                    </svg>
+
+                    <p class="text-[11px] uppercase tracking-[0.26em] text-taupe mb-4">
+                        July 22 &mdash; December 31, 2026
+                    </p>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl md:text-[3.5rem] font-normal tracking-tight text-ink leading-tight mb-4">
+                        For My Wife, Estelle
+                    </h1>
+
+                    <p class="font-serif italic text-xl sm:text-2xl text-taupe mb-10">
+                        One Last Letter Before 2027
+                    </p>
+
+                    <div class="w-12 h-px bg-hairline mb-10"></div>
+
+                    <button id="start-btn" type="button" class="inline-flex items-center gap-2.5 px-7 py-3 rounded-full border border-lilac/50 bg-lilacSoft/60 hover:bg-lilac hover:text-white text-ink text-xs uppercase tracking-[0.18em] font-medium transition-all duration-300 cursor-pointer active:scale-95">
+                        <span>Read Letter</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </button>
+                </section>
+
+                <!-- ==========================================================
+                     PAGE 1: 01 · The Funny Memories
+                     ========================================================== -->
+                <section class="page-panel flex-col justify-start page-scroll max-h-[68vh] sm:max-h-none overflow-y-auto pr-1" data-page="1" data-label="01 / 05">
+                    <p class="text-[11px] uppercase tracking-[0.24em] text-lilac font-medium mb-2">01 &middot; The Funny Memories</p>
+                    <h2 class="font-serif text-2xl sm:text-3xl text-ink font-normal mb-6 pb-4 border-b border-hairline">
+                        Hi, my wife.
+                    </h2>
+
+                    <div class="editorial-body">
+                        <p>Before the year ends, I just wanted to take a moment to write you one last letter. A lot happened in 2026, both good and scary. And I can&rsquo;t start a new year without telling you how grateful I am for you. Even if it&rsquo;s only through a screen, we&rsquo;ve already made so many memories from July until now, and we&rsquo;ll make even more in 2027.</p>
+                        <p>There are so many I can&rsquo;t even remember them all one by one, because you know how my memory is. From the 9 pieces of pizza with surprises inside where I laugh so hard that my stomach is hurting from it &hellip;. to so much more. I still laugh so hard at the words you say so firmly, and I just keep repeating them and laughing even when your voice starts to sound a little annoyed, because it&rsquo;s all so cute.</p>
+                        <p>Anddddddddd!! How you kept talking about Cess&rsquo;s snoring, and then the first time I heard you snore, I was so shocked. When you woke up and I told you about it, you kept denying it and said it wasn&rsquo;t you because you don&rsquo;t snore. You even asked your mom and kept telling me it was only because you were sick. I heard you snore a few more times after that&hellip; sometimes soft and low, sometimes loud enough to surprise me, and I&rsquo;d just think, <span class="font-serif italic text-ink/90">&lsquo;How can someone this pretty, with such a nice voice, snore like that?&rsquo;</span> Just kidding, baby. I know you&rsquo;ll get annoyed when you read this.</p>
+                        <p>So much has happened in just five months. Now that the year is ending.. or maybe it&rsquo;s already over by the time you read this. I know we&rsquo;ll still make so many more memories, funny ones and everything in between. It feels so nice to think about it, right? How someone who used to be a stranger became someone so important in my life. Thank you for coming into my life. I didn&rsquo;t expect it at all, but this became the most memorable year I&rsquo;ve ever gone through.</p>
+                    </div>
+                </section>
+
+                <!-- ==========================================================
+                     PAGE 2: 02 · The Scary Days & My One Wish
+                     ========================================================== -->
+                <section class="page-panel flex-col justify-start page-scroll max-h-[68vh] sm:max-h-none overflow-y-auto pr-1" data-page="2" data-label="02 / 05">
+                    <p class="text-[11px] uppercase tracking-[0.24em] text-lilac font-medium mb-2">02 &middot; The Scary Days &amp; My One Wish</p>
+                    <h2 class="font-serif text-2xl sm:text-3xl text-ink font-normal mb-6 pb-4 border-b border-hairline">
+                        Only One Wish
+                    </h2>
+
+                    <div class="editorial-body">
+                        <p>I&rsquo;ll admit we also had hard moments in these five months. Little misunderstandings that turned into sulking and not talking to each other. There were also times when one of us got sick, and I know how hard that is when all we really want in those moments is to take care of each other. I get so scared whenever you get sick, especially when I hear the word hospital. I really don&rsquo;t like that word. And then one time, you suddenly told me you went for a checkup and the doctor said it was either an operation or nothing. I got so scared.. it felt like something stabbed me in the chest. I know you don&rsquo;t like seeing me cry, but I can&rsquo;t stop it. I can&rsquo;t control my feelings, and I can&rsquo;t hold my tears back.</p>
+                        <p>Do you remember when I told you that I already used up my wish this year? Yes, that&rsquo;s true, and I already told you why. Do you know how worried and scared I was when you told me about that operation? That&rsquo;s why I didn&rsquo;t ask for updates or if the results were out yet. You even got upset and told me I forgot, but how could I forget when it never even left my mind? I just didn&rsquo;t ask because I knew I would get sad again and wouldn&rsquo;t be able to stop myself from crying. Every time I remember that, tears just fall from my eyes. I kept thinking about all the what-ifs.</p>
+                        <p>What if an operation actually happened and I knew I wasn&rsquo;t there with you. How many hours or days would I not be able to talk to you? I didn&rsquo;t know, and just thinking about it was already too much for me. I wanted my voice to be the first thing you heard when you woke up, because I know you would look for it. I even asked myself why I kept thinking about those things when I shouldn&rsquo;t, but I couldn&rsquo;t stop because I was so scared. There were so many things in my head back then, so I just kept praying and wishing that even just this one wish would come true. I have a lot of wishes for myself, but that time, I only had one, and it was for you. I even told myself that if only this one wish comes true and none of my other wishes do, I&rsquo;d still be really, really happy and I would be really, really grateful. I can just keep wishing for my other wishes over and over anyway, so it&rsquo;s okay. And when you finally told me the results, I cried not because of anything else, just because I was so happy. I don&rsquo;t want something like that to happen again, because I really wouldn&rsquo;t know what to do.</p>
+                    </div>
+                </section>
+
+                <!-- ==========================================================
+                     PAGE 3: 03 · Magkabilang Mundo
+                     ========================================================== -->
+                <section class="page-panel flex-col justify-center items-center text-center py-4 sm:py-8" data-page="3" data-label="03 / 05">
+                    <p class="text-[11px] uppercase tracking-[0.24em] text-lilac font-medium mb-2">03 &middot; Magkabilang Mundo</p>
+                    <h2 class="font-serif text-2xl sm:text-3xl text-ink font-normal mb-8">
+                        Seven Hours Apart
+                    </h2>
+
+                    <!-- Centered Editorial Pull-Quote -->
+                    <blockquote class="w-full max-w-xl py-8 px-5 sm:px-8 border-y border-hairline mb-8 bg-paper/60 rounded-xl">
+                        <p class="font-serif italic text-xl sm:text-2xl md:text-[1.6rem] text-ink leading-relaxed">
+                            &ldquo;Dito ay umaga at d&rsquo;yan ay gabi<br>
+                            Ang oras natin ay magkasalungat<br>
+                            Aking hapunan ay &rsquo;yong umagahan&rdquo;
+                        </p>
+                    </blockquote>
+
+                    <div class="editorial-body max-w-xl text-left sm:text-center">
+                        <p>Here it is morning, while there it is night. Our time zones are completely opposite. My dinner is your breakfast. Actually it was your lunch, but still it&rsquo;s too much. I remember this song about us, with our time zones. When it&rsquo;s time for me to wake up, it&rsquo;s time for you to sleep. And by the time you wake up, it will be afternoon here and it&rsquo;s like my day is almost finished, while yours is just starting. We live in two different countries that feel like two different worlds. But no matter what happens, <span class="font-serif italic text-ink text-lg">Someday, I will finally be with you.</span></p>
+                    </div>
+                </section>
+
+                <!-- ==========================================================
+                     PAGE 4: 04 · When 2027 Begins
+                     ========================================================== -->
+                <section class="page-panel flex-col justify-center py-4 sm:py-8" data-page="4" data-label="04 / 05">
+                    <p class="text-[11px] uppercase tracking-[0.24em] text-lilac font-medium mb-2">04 &middot; When 2027 Begins</p>
+                    <h2 class="font-serif text-2xl sm:text-3xl text-ink font-normal mb-6 pb-4 border-b border-hairline">
+                        When the Clock Strikes 12:00 AM
+                    </h2>
+
+                    <div class="editorial-body">
+                        <p>In the months ahead, you&rsquo;re still the one I want to make new memories with. I&rsquo;m also sorry for the days when I&rsquo;m so hard to understand, yet you still choose to stay and be patient with my attitude.</p>
+                        <p>And if I could have one wish before this year ends, it would be for us to always stay together, choosing and understanding each other through everything. We both still don&rsquo;t know what 2027 will bring for us, or what challenges may come again, but I hope we&rsquo;ll always remember why we chose each other. May we never run out of reasons to love each other through every season of our life. And I just want you to know how thankful I am that you came into my life, and for making it full of sunshine.</p>
+                        <p>And my wife, when the clock strikes 12:00 AM and 2027 starts, I want you to know one thing: <span class="font-serif italic text-ink text-lg">&ldquo;I love you.&rdquo;</span> I&rsquo;m always here, and I&rsquo;ll never leave your side. Let&rsquo;s leave every bad thing that happened to us in 2026 behind, change it, and make new memories&mdash;while never forgetting to bring all the good ones with us.</p>
+                    </div>
+                </section>
+
+                <!-- ==========================================================
+                     PAGE 5: 05 · I'm Sorry, & Thank You
+                     ========================================================== -->
+                <section class="page-panel flex-col justify-center page-scroll max-h-[68vh] sm:max-h-none overflow-y-auto pr-1" data-page="5" data-label="05 / 05">
+                    <p class="text-[11px] uppercase tracking-[0.24em] text-lilac font-medium mb-2 text-center">05 &middot; I&rsquo;m Sorry, &amp; Thank You</p>
+                    <h2 class="font-serif text-2xl sm:text-3xl text-ink font-normal mb-8 text-center">
+                        From My Heart
+                    </h2>
+
+                    <!-- Clean Two-Column Editorial Split -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 pb-8 border-b border-hairline">
+                        <!-- Left Column: I'm Sorry -->
+                        <div class="md:pr-6 md:border-r border-hairline">
+                            <h3 class="font-serif italic text-xl text-ink mb-4">I&rsquo;m Sorry</h3>
+                            <p class="text-[0.94rem] leading-[1.9] text-[#3A2E3F]">
+                                I&rsquo;m sorry for the times I couldn&rsquo;t express how I really felt. Instead of telling you, I kept it to myself and said it was nothing, which only made you feel bad. I&rsquo;m truly sorry for the times I hurt your feelings.
+                            </p>
+                        </div>
+
+                        <!-- Right Column: Thank You -->
+                        <div>
+                            <h3 class="font-serif italic text-xl text-ink mb-4">Thank You</h3>
+                            <p class="text-[0.94rem] leading-[1.9] text-[#3A2E3F]">
+                                Thank you for coming into my life and becoming a part of it.<br>
+                                Thank you for treating me so well.<br>
+                                Thank you for being my home and my comfort.<br>
+                                Thank you for always staying by my side.<br>
+                                Thank you for always understanding me and choosing to stay.<br>
+                                Thank you for all the love you give and all the beautiful memories we share.<br>
+                                And thank you for making the second half of my 2026 so special.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Soft Centered Closing Signature -->
+                    <div class="pt-8 text-center">
+                        <p class="font-serif text-xl sm:text-2xl text-ink leading-snug mb-1">
+                            Still Merry Christmas, and Happy New Year, baby.
+                        </p>
+                        <p class="font-serif italic text-2xl sm:text-3xl text-lilac mb-7">
+                            I love you.
+                        </p>
+
+                        <!-- Gentle Seal Button -->
+                        <button id="seal-btn" type="button" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-lilac/50 bg-lilacSoft/70 hover:bg-lilac hover:text-white text-ink text-xs uppercase tracking-[0.16em] font-medium transition-all duration-300 cursor-pointer active:scale-95">
+                            <span>Seal This Letter for 2027</span>
+                        </button>
+
+                        <!-- Sealed Bloom Message -->
+                        <div id="sealed-state" class="hidden mt-6 flex-col items-center justify-center gap-2">
+                            <div class="flex items-center justify-center gap-2.5 text-lilac">
+                                <!-- Heart SVG -->
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                </svg>
+                                <!-- Tiny Tulip Line-Art SVG -->
+                                <svg class="w-5 h-6" viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M20 44 V24"/>
+                                    <path d="M20 24 C12 22, 10 14, 13 8 C17 11, 18.5 14, 20 17 C21.5 14, 23 11, 27 8 C30 14, 28 22, 20 24Z"/>
+                                </svg>
+                            </div>
+                            <p class="font-serif italic text-base sm:text-lg text-ink">
+                                Saved in my heart &mdash; Happy New Year 2027, my wife.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Subtle Bottom Navigation Bar inside the Book Frame -->
+            <footer class="px-6 sm:px-12 py-4 border-t border-hairline bg-paper/45 flex items-center justify-between">
+                <button id="prev-btn" type="button" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-taupe hover:text-ink disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer py-1.5 px-2 -ml-2" disabled>
+                    <span aria-hidden="true">&larr;</span>
+                    <span>Previous</span>
+                </button>
+
+                <!-- Minimal Page Dots -->
+                <div id="dots" class="flex items-center gap-2" aria-label="Page navigation">
+                    <button type="button" class="dot-btn w-2 h-2 rounded-full bg-lilac transition-all cursor-pointer" data-target="0" aria-label="Cover"></button>
+                    <button type="button" class="dot-btn w-1.5 h-1.5 rounded-full bg-hairline hover:bg-lilac/60 transition-all cursor-pointer" data-target="1" aria-label="Chapter 1"></button>
+                    <button type="button" class="dot-btn w-1.5 h-1.5 rounded-full bg-hairline hover:bg-lilac/60 transition-all cursor-pointer" data-target="2" aria-label="Chapter 2"></button>
+                    <button type="button" class="dot-btn w-1.5 h-1.5 rounded-full bg-hairline hover:bg-lilac/60 transition-all cursor-pointer" data-target="3" aria-label="Chapter 3"></button>
+                    <button type="button" class="dot-btn w-1.5 h-1.5 rounded-full bg-hairline hover:bg-lilac/60 transition-all cursor-pointer" data-target="4" aria-label="Chapter 4"></button>
+                    <button type="button" class="dot-btn w-1.5 h-1.5 rounded-full bg-hairline hover:bg-lilac/60 transition-all cursor-pointer" data-target="5" aria-label="Chapter 5"></button>
+                </div>
+
+                <button id="next-btn" type="button" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-ink hover:text-lilac disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer py-1.5 px-2 -mr-2">
+                    <span>Next</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </button>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Quiet Bottom Hint -->
+    <p class="mt-5 text-[11px] text-taupe/75 tracking-wide text-center">
+        Use arrows or swipe to turn pages
+    </p>
+
+    <script>
+        (function () {
+            const pages = Array.from(document.querySelectorAll('.page-panel'));
+            const dots = Array.from(document.querySelectorAll('.dot-btn'));
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const startBtn = document.getElementById('start-btn');
+            const sealBtn = document.getElementById('seal-btn');
+            const sealedState = document.getElementById('sealed-state');
+            const sealVignette = document.getElementById('seal-vignette');
+            const progressBar = document.getElementById('progress-bar');
+            const pageIndicator = document.getElementById('page-indicator');
+            const bookContainer = document.getElementById('book-container');
+
+            let currentPage = 0;
+            const totalPages = pages.length;
+
+            function showPage(index) {
+                if (index < 0 || index >= totalPages || index === currentPage) return;
+                const isReverse = index < currentPage;
+
+                pages.forEach((p, i) => {
+                    p.classList.remove('active', 'reverse');
+                    if (i === index) {
+                        p.classList.add('active');
+                        if (isReverse) p.classList.add('reverse');
+                        // Reset scroll inside tall page panels
+                        p.scrollTop = 0;
+                    }
+                });
+
+                currentPage = index;
+
+                // Update top progress bar
+                const pct = ((currentPage + 1) / totalPages) * 100;
+                progressBar.style.width = `${pct}%`;
+
+                // Update label
+                pageIndicator.textContent = pages[currentPage].dataset.label || '';
+
+                // Update navigation buttons
+                prevBtn.disabled = currentPage === 0;
+                nextBtn.disabled = currentPage === totalPages - 1;
+
+                // Update dots
+                dots.forEach((dot, i) => {
+                    if (i === currentPage) {
+                        dot.className = 'dot-btn w-4 h-1.5 rounded-full bg-lilac transition-all cursor-pointer';
+                    } else {
+                        dot.className = 'dot-btn w-1.5 h-1.5 rounded-full bg-hairline hover:bg-lilac/60 transition-all cursor-pointer';
+                    }
+                });
+            }
+
+            // Button listeners
+            startBtn.addEventListener('click', () => showPage(1));
+            prevBtn.addEventListener('click', () => showPage(currentPage - 1));
+            nextBtn.addEventListener('click', () => showPage(currentPage + 1));
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const target = Number(dot.dataset.target);
+                    showPage(target);
+                });
+            });
+
+            // Keyboard arrow support
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') showPage(currentPage + 1);
+                if (e.key === 'ArrowLeft') showPage(currentPage - 1);
+            });
+
+            // Gentle swipe support for mobile
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            bookContainer.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            bookContainer.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 55) {
+                    if (diff > 0) showPage(currentPage + 1);
+                    else showPage(currentPage - 1);
+                }
+            }, { passive: true });
+
+            // "Seal This Letter for 2027" interaction
+            sealBtn.addEventListener('click', () => {
+                sealBtn.classList.add('hidden');
+                sealedState.classList.remove('hidden');
+                sealedState.classList.add('flex', 'bloom-in');
+                sealVignette.classList.add('sealed');
+            });
+        })();
+    </script>
+</body>
+</html>
